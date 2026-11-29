@@ -63,21 +63,18 @@ describe('getDeviceStateGraphQl', () => {
     const mockAlexa = getMockedAlexaRemote();
     const device = getSmartHomeDevice();
     mockAlexa.httpsGet.mockImplementationOnce((_noCheck, _path, cb) =>
-      (cb as any)(
-        undefined,
-        {
-          data: {
-            endpoint: {
-              features: [
-                {
-                  name: 'power',
-                  properties: [{ name: 'powerState', powerStateValue: 'ON' }],
-                },
-              ],
-            },
+      (cb as any)(undefined, {
+        data: {
+          endpoint: {
+            features: [
+              {
+                name: 'power',
+                properties: [{ name: 'powerState', powerStateValue: 'ON' }],
+              },
+            ],
           },
-        } as any,
-      ),
+        },
+      } as any),
     );
 
     // when
@@ -102,25 +99,24 @@ describe('getDeviceStateGraphQl', () => {
     const mockAlexa = getMockedAlexaRemote();
     const device = getSmartHomeDevice();
     mockAlexa.httpsGet.mockImplementationOnce((_noCheck, _path, cb) =>
-      (cb as any)(
-        undefined,
-        {
-          data: {
-            endpoint: {
-              features: [
-                {
-                  name: 'range',
-                  instance: '4',
-                  properties: [{ name: 'rangeValue', rangeValue: { value: 68.0 } }],
-                  configuration: {
-                    friendlyName: { value: { text: 'Filter Life' } },
-                  },
+      (cb as any)(undefined, {
+        data: {
+          endpoint: {
+            features: [
+              {
+                name: 'range',
+                instance: '4',
+                properties: [
+                  { name: 'rangeValue', rangeValue: { value: 68.0 } },
+                ],
+                configuration: {
+                  friendlyName: { value: { text: 'Filter Life' } },
                 },
-              ],
-            },
+              },
+            ],
           },
-        } as any,
-      ),
+        },
+      } as any),
     );
 
     // when
@@ -153,9 +149,7 @@ describe('getDeviceStateGraphQl', () => {
     const mockAlexa = getMockedAlexaRemote();
     const device = getSmartHomeDevice();
     mockAlexa.httpsGet.mockImplementationOnce((_noCheck, _path, cb) =>
-      (cb as any)(
-        new Error('error for getDeviceStateGraphQl test'),
-      ),
+      (cb as any)(new Error('error for getDeviceStateGraphQl test')),
     );
 
     // when
@@ -203,36 +197,33 @@ describe('getDevices', () => {
     const wrapper = getAlexaApiWrapper();
     const mockAlexa = getMockedAlexaRemote();
     mockAlexa.httpsGet.mockImplementationOnce((_noCheck, _path, cb) =>
-      (cb as any)(
-        undefined,
-        {
-          data: {
-            endpoints: {
-              items: [
-                {
-                  id: 'amzn1.alexa.endpoint.abc123',
-                  friendlyName: 'Test Light',
-                  displayCategories: { primary: { value: 'LIGHT' } },
-                  serialNumber: { value: { text: 'SN123' } },
-                  enablement: 'ENABLED',
-                  model: { value: { text: 'Model X' } },
-                  manufacturer: { value: { text: 'Acme' } },
-                  features: [
-                    {
-                      name: 'power',
-                      instance: null,
-                      operations: [{ name: 'turnOn' }, { name: 'turnOff' }],
-                      properties: [{ name: 'powerState', powerStateValue: 'ON' }],
-                      configuration: null,
-                    },
-                  ],
-                  endpointReports: [],
-                },
-              ],
-            },
+      (cb as any)(undefined, {
+        data: {
+          endpoints: {
+            items: [
+              {
+                id: 'amzn1.alexa.endpoint.abc123',
+                friendlyName: 'Test Light',
+                displayCategories: { primary: { value: 'LIGHT' } },
+                serialNumber: { value: { text: 'SN123' } },
+                enablement: 'ENABLED',
+                model: { value: { text: 'Model X' } },
+                manufacturer: { value: { text: 'Acme' } },
+                features: [
+                  {
+                    name: 'power',
+                    instance: null,
+                    operations: [{ name: 'turnOn' }, { name: 'turnOff' }],
+                    properties: [{ name: 'powerState', powerStateValue: 'ON' }],
+                    configuration: null,
+                  },
+                ],
+                endpointReports: [],
+              },
+            ],
           },
-        } as any,
-      ),
+        },
+      } as any),
     );
 
     // when
@@ -258,7 +249,10 @@ describe('getDevices', () => {
 });
 
 function getAlexaApiWrapper(): AlexaApiWrapper {
-  const log = new PluginLogger(global.MockLogger, global.createPlatformConfig());
+  const log = new PluginLogger(
+    global.MockLogger,
+    global.createPlatformConfig(),
+  );
   return new AlexaApiWrapper(
     hapNodeJs.Service,
     new AlexaRemote(),

@@ -252,8 +252,7 @@ export default class LightAccessory extends BaseAccessory {
     // the last of the Hue/Saturation writes), both characteristics already
     // hold the values HomeKit wants set, regardless of which one arrived
     // first.
-    const hue = this.service.getCharacteristic(this.Characteristic.Hue)
-      .value;
+    const hue = this.service.getCharacteristic(this.Characteristic.Hue).value;
     const saturation = this.service.getCharacteristic(
       this.Characteristic.Saturation,
     ).value;

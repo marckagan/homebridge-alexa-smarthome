@@ -22,10 +22,15 @@ describe('handlePowerGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'power',
-              value: 'ON',
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'power',
+            value: 'ON',
+          },
+        ],
+      ]),
     );
 
     // when
@@ -40,10 +45,15 @@ describe('handlePowerGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'brightness',
-              value: '100',
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'brightness',
+            value: '100',
+          },
+        ],
+      ]),
     );
 
     // when
@@ -85,10 +95,15 @@ describe('handleHueGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'power',
-              value: 'ON',
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'power',
+            value: 'ON',
+          },
+        ],
+      ]),
     );
 
     // when
@@ -103,10 +118,15 @@ describe('handleHueGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'colorTemperature',
-              value: 3000,
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'colorTemperature',
+            value: 3000,
+          },
+        ],
+      ]),
     );
 
     // when
@@ -123,10 +143,15 @@ describe('handleSaturationGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'color',
-              value: { hue: 240, saturation: 1, brightness: 1 },
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'color',
+            value: { hue: 240, saturation: 1, brightness: 1 },
+          },
+        ],
+      ]),
     );
 
     // when
@@ -141,10 +166,15 @@ describe('handleSaturationGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'color',
-              value: { hue: 240, saturation: 100, brightness: 1 },
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'color',
+            value: { hue: 240, saturation: 100, brightness: 1 },
+          },
+        ],
+      ]),
     );
 
     // when
@@ -159,10 +189,15 @@ describe('handleSaturationGet', () => {
     const acc = createLightAccessory();
     const mockAlexaApi = getMockedAlexaApi();
     mockAlexaApi.getDeviceStateGraphQl.mockReturnValueOnce(
-      TE.of([false, [{
-              featureName: 'colorTemperature',
-              value: 3000,
-            }]]),
+      TE.of([
+        false,
+        [
+          {
+            featureName: 'colorTemperature',
+            value: 3000,
+          },
+        ],
+      ]),
     );
 
     // when
@@ -179,9 +214,7 @@ function createPlatform() {
     global.createPlatformConfig(),
     new HomebridgeAPI(),
   );
-  (platform as any).deviceStore = new DeviceStore(
-    platform.config.performance,
-  );
+  (platform as any).deviceStore = new DeviceStore(platform.config.performance);
   (platform as any).alexaApi = new AlexaApiWrapper(
     platform.Service,
     new AlexaRemote(),

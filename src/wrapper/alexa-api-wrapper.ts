@@ -306,8 +306,7 @@ export class AlexaApiWrapper {
   static isRetryableDeviceError(e: AlexaApiError): boolean {
     return (
       e instanceof DeviceOffline ||
-      (e instanceof RequestUnsuccessful &&
-        e.errorCode === 'INTERNAL_ERROR')
+      (e instanceof RequestUnsuccessful && e.errorCode === 'INTERNAL_ERROR')
     );
   }
 
